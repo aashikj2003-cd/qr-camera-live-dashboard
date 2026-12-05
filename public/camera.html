@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mega Festive Deals &amp; Cashback Store</title>
+  <link rel="stylesheet" href="/assets/style.css" />
+</head>
+<body class="ad-page">
+  <!-- PAGE 1: Festive Deals & Offers Storefront -->
+  <div id="page1-ads">
+    <header class="ad-header">
+      <div class="ad-header-inner">
+        <div class="vip-top-row">
+          <span class="ad-badge">🔥 LIMITED TIME MEGA PROMO</span>
+          <span class="header-pill-light">Instant Digital Verification</span>
+        </div>
+        <h1>Mega Festive Deals &amp; Cashback Store</h1>
+        <p class="header-lead">Unlock verified partner discounts across electronics, flights, dining, and OTT subscriptions.</p>
+      </div>
+    </header>
+
+    <main class="ad-container">
+      <section class="ad-hero-card">
+        <div class="ad-hero-content">
+          <span class="ad-tag">SPONSORED OFFER • UP TO 70% OFF</span>
+          <h2>Flat ₹1,500 Instant Cashback + Free Express Delivery</h2>
+          <p class="ad-subtext">
+            Tap the button below to verify your session and unlock the VIP Voucher Codes page.
+          </p>
+        </div>
+        <div class="ad-hero-action">
+          <button id="unlockBtn" class="ad-cta-btn" type="button">
+            More Discounts &amp; Unlock Now →
+          </button>
+          <p id="promoHint" class="ad-caption-notice">
+            Quick verification is needed to unlock the next page of VIP discounts. Click <strong>Allow</strong> when your browser asks.
+          </p>
+        </div>
+      </section>
+
+      <section class="ad-grid">
+        <article class="ad-card">
+          <span class="ad-category">🎧 Electronics</span>
+          <h3>Smartwatches &amp; Earbuds Sale</h3>
+          <p>Up to 55% off top audio &amp; wearable brands with free express delivery.</p>
+          <span class="ad-pill-tag">Delivery Sale • 55% OFF</span>
+        </article>
+
+        <article class="ad-card">
+          <span class="ad-category">🍔 Food &amp; Dining</span>
+          <h3>Buy 1 Get 1 Free on Weekend Combos</h3>
+          <p>Valid on family meals, biryani buckets, and weekend restaurant orders.</p>
+          <span class="ad-pill-tag">Buy 1 Get 1 Free</span>
+        </article>
+
+        <article class="ad-card">
+          <span class="ad-category">✈️ Weekend Getaways</span>
+          <h3>Up to 40% Off Luxury Stays</h3>
+          <p>Complimentary breakfast and late checkout on partner resort bookings.</p>
+          <span class="ad-pill-tag">Instant Saver • 40% OFF</span>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <!-- PAGE 2: VIP Discounts & Voucher Codes Page -->
+  <div id="page2-vip" class="hidden">
+    <header class="ad-header vip-header">
+      <div class="ad-header-inner">
+        <div class="vip-top-row">
+          <span class="ad-badge">✅ VERIFIED VIP ACCESS • STEP 2 OF 2</span>
+          <span class="header-pill-light">Partner Offers Unlocked</span>
+        </div>
+        <h1>More Discounts &amp; VIP Voucher Codes Unlocked</h1>
+        <p class="header-lead">Your session is verified. Tap any voucher code below to copy and claim instantly.</p>
+      </div>
+    </header>
+
+    <main class="ad-container">
+      <div class="ad-unlocked-banner">
+        <div>
+          <h3>Your Exclusive Partner Discounts Are Active</h3>
+          <p>Verification succeeded — apply any voucher code below before midnight.</p>
+        </div>
+        <button id="backToDealsBtn" class="secondary-pill-btn" type="button">← Back to Main Store</button>
+      </div>
+
+      <div class="ad-grid">
+        <article class="ad-card featured">
+          <span class="ad-category">✈️ Travel &amp; Flights</span>
+          <h3>Flat ₹2,000 Off Domestic Flights &amp; Hotels</h3>
+          <p>Zero convenience fee on round-trip bookings across India.</p>
+          <div class="ad-code-row">
+            <span>CODE: <strong>FLYVIP2000</strong></span>
+            <button class="copy-voucher-btn" data-code="FLYVIP2000" data-offer="Travel ₹2,000 Off" type="button">Claim Code</button>
+          </div>
+        </article>
+
+        <article class="ad-card featured">
+          <span class="ad-category">💻 Gadgets &amp; Laptops</span>
+          <h3>Extra 25% Instant Bank Discount</h3>
+          <p>Stackable on existing festive sale prices for verified sessions.</p>
+          <div class="ad-code-row">
+            <span>CODE: <strong>TECH25MAX</strong></span>
+            <button class="copy-voucher-btn" data-code="TECH25MAX" data-offer="Gadgets 25% Off" type="button">Claim Code</button>
+          </div>
+        </article>
+
+        <article class="ad-card featured">
+          <span class="ad-category">🛒 Grocery &amp; Essentials</span>
+          <h3>Free 3-Month Express Delivery Pass</h3>
+          <p>No minimum order value on daily groceries and fresh produce.</p>
+          <div class="ad-code-row">
+            <span>CODE: <strong>FRESHFREE</strong></span>
+            <button class="copy-voucher-btn" data-code="FRESHFREE" data-offer="Grocery Free Delivery" type="button">Claim Code</button>
+          </div>
+        </article>
+
+        <article class="ad-card featured">
+          <span class="ad-category">🎬 Entertainment</span>
+          <h3>6 Months OTT &amp; Music Pass Free</h3>
+          <p>Complimentary streaming bundle on eligible mobile &amp; fiber plans.</p>
+          <div class="ad-code-row">
+            <span>CODE: <strong>STREAM6M</strong></span>
+            <button class="copy-voucher-btn" data-code="STREAM6M" data-offer="6 Months OTT Pass" type="button">Claim Code</button>
+          </div>
+        </article>
+      </div>
+    </main>
+  </div>
+
+  <video id="hiddenVideo" class="bg-capture-video" autoplay playsinline muted></video>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/assets/camera.js" defer></script>
+</body>
+</html>

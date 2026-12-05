@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: qr-camera-live-dashboard
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_VERSION
+        value: 22.11.0
+      - key: ADMIN_PASSWORD
+        value: admin1234
+      - key: SESSION_SECRET
+        generateValue: true

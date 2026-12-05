@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Super Admin Live Camera &amp; Diagnostics Center</title><link rel="stylesheet" href="/assets/style.css">
+</head>
+<body class="admin-body">
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">CLOUD LIVE STREAM • SUPER ADMIN CONTROL CENTER</p>
+      <h1>Admin Live Camera &amp; Diagnostics Center</h1>
+    </div>
+    <div class="topbar-actions">
+      <button id="export-csv-btn" class="hidden" type="button">⬇ Export CSV Report</button>
+      <button id="clear-offline-btn" class="hidden" type="button">🧹 Clear Offline</button>
+      <button id="logout" class="hidden" type="button">Log out</button>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <section id="login-panel" class="panel login-panel">
+      <h2>Administrator login</h2>
+      <p class="muted small" style="margin-top:0;">Sign in to monitor live remote mobile streams and voucher activity.</p>
+      <form id="login-form">
+        <label for="password">Password</label>
+        <input id="password" type="password" placeholder="Enter admin password" required autocomplete="current-password">
+        <button class="primary" type="submit">Log in to Control Center</button>
+        <p id="login-error" class="error"></p>
+      </form>
+    </section>
+
+    <section id="dashboard" class="hidden">
+      <section class="panel" style="margin-bottom: 18px; border-left: 5px solid #2563eb;">
+        <div class="viewer-header-row" style="margin-bottom: 0;">
+          <div>
+            <h2 style="font-size: 1.1rem; margin-bottom: 0.25rem;">📡 Live Cloud Multi-Device Stream Receiver &amp; Link Directory</h2>
+            <p class="muted small" style="margin: 0;">
+              <strong>Public QR Scanner Link:</strong> <code id="guide-public-url">Loading...</code><br>
+              <strong>Customer Direct Offers Link:</strong> <code id="guide-deals-url">Loading...</code><br>
+              <strong>Private Admin / Super Admin Link:</strong> <code id="guide-admin-url">Loading...</code>
+            </p>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <button id="copy-qr-link-btn" type="button">📋 Copy QR Link</button>
+            <span id="live-wall-badge" class="cam-active-pill">● Cloud Receiver Active</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="stats">
+        <article class="stat"><span>Total Sessions</span><strong id="total-count">0</strong></article>
+        <article class="stat"><span>Online (Streaming Live)</span><strong id="online-count" class="online-text">0</strong></article>
+        <article class="stat"><span>Camera Issues / Blocked</span><strong id="issue-count" class="warn-text">0</strong></article>
+        <article class="stat"><span>Offline</span><strong id="offline-count">0</strong></article>
+      </div>
+
+      <section class="panel" style="margin-bottom: 20px;">
+        <div class="viewer-header-row">
+          <div>
+            <h2>All Connected Devices — Live Camera Wall</h2>
+            <p class="muted">Every connected mobile streams side-by-side in real time. Click any tile to inspect or record.</p>
+          </div>
+        </div>
+        <div id="multi-cam-grid" class="multi-cam-grid">
+          <p class="muted">Waiting for remote devices to scan the QR code and allow access...</p>
+        </div>
+      </section>
+
+      <div class="dashboard-grid">
+        <div style="display: grid; gap: 20px; align-content: start;">
+          <section class="panel">
+            <h2>Device Sessions &amp; Camera Diagnostics</h2>
+            <div id="session-list" class="session-list"></div>
+          </section>
+
+          <section class="panel">
+            <h2>Offers &amp; Voucher Live Activity Log</h2>
+            <p class="muted small" style="margin-top:0;">Real-time log of QR scans, camera permissions, and claimed voucher codes.</p>
+            <div id="activity-feed" class="activity-feed"></div>
+          </section>
+        </div>
+
+        <section class="panel viewer-panel">
+          <div class="viewer-header-row">
+            <div>
+              <h2>HD Spotlight Viewer &amp; Recorder</h2>
+              <p id="selected-session" class="muted">Select or allow a mobile device to inspect its live stream.</p>
+            </div>
+            <div class="recorder-controls">
+              <button id="fullscreen-btn" type="button" disabled>⛶ Fullscreen</button>
+              <button id="snapshot-btn" class="primary" type="button" disabled>📷 Capture Photo</button>
+              <button id="record-btn" class="record-btn" type="button" disabled>⏺ Record Video</button>
+            </div>
+          </div>
+
+          <div id="video-frame-box" class="video-frame">
+            <img id="live-frame" alt="Live camera stream will appear here">
+            <span id="frame-placeholder">No active stream yet — waiting for user permission on mobile</span>
+            <span id="rec-indicator" class="rec-badge hidden">● REC 00:00</span>
+            <span id="fps-hud" class="fps-hud hidden">0 FPS • 0 ms</span>
+          </div>
+
+          <div class="telemetry-grid">
+            <div class="telemetry-box"><span>Camera Health &amp; Issues</span><strong id="tel-issue">Waiting</strong></div>
+            <div class="telemetry-box"><span>Camera Hardware</span><strong id="tel-label">—</strong></div>
+            <div class="telemetry-box"><span>Customer Page Status</span><strong id="tel-page">—</strong></div>
+            <div class="telemetry-box"><span>Last Voucher Claimed</span><strong id="tel-voucher">None</strong></div>
+            <div class="telemetry-box"><span>Resolution &amp; Smooth FPS</span><strong id="tel-res">—</strong></div>
+            <div class="telemetry-box"><span>Total Frames Received</span><strong id="tel-frames">0</strong></div>
+          </div>
+
+          <div class="gallery-section">
+            <h3>Captured Photos &amp; Videos</h3>
+            <p id="gallery-empty" class="muted small">Captured photos (.jpg) and recorded videos (.webm) appear here for instant download.</p>
+            <div id="media-gallery" class="media-gallery"></div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script src="/socket.io/socket.io.js"></script><script src="/assets/admin.js" defer></script>
+</body>
+</html>
